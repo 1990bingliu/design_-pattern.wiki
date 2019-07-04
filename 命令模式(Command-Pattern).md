@@ -52,7 +52,54 @@ Public interface Order {
 }
 ```
 
-2. Invoker类
+2. Receiver
+Receiver.java
+```
+public Receiver {
+
+  public void excuCopyStr() {
+    System.out.println('具体的copy执行代码');
+    //具体的copy执行代码
+  }
+
+  public void excuCutStr() {
+    System.out.println('Cuting String');
+    //具体的Cut执行代码
+  }
+}
+```
+
+3. copyStrOrder
+CopyStrOrder.java
+```
+Public CopyStrOrder implements Order {
+  private Invoker invoker;
+
+  public CopyStrOrder(Invoker invoker) {
+     this.invoker = invoker;
+  }
+
+  public void excutue() {
+     this.invoker.excuCoptyStr();
+  }
+}
+```
+CutStrOrder.java
+```
+public CutStrOrder implements Order {
+  private Invoker invoker;
+  
+  public CutStrOrder(Invoker invoker) {
+    this.invoker = invoker;
+  }
+
+  public void excutue() {
+    this.invoker.excuCutStr();
+  }
+}
+```
+
+4. Invoker类
 Invoker.java
 ```
 Public Invoker {
@@ -70,11 +117,21 @@ Public Invoker {
 }
 ```
 
-3. Receiver
-Receiver.java
+5. Client
+Client.java
 ```
-public Receiver {
-  
+Public Client{
+   public static void main(String[] args) {
+     Recevier receiver = new Recevier();  //创建了一个命令的实际接受执行者
+     CopyStrOrder copyOrder = new CopyStrOrder(receiver);   //创建了一条copy命令
+     CutStrOrder cutOrder = new CutStrOrder(receiver);      //创建了一条cut命令
+     
+     Invoker invoker = new Inoker();  //创建命令请求者
+     invoker.addOrder(copyOrder);     //添加请求一条命令
+     invoker.addOrder(cutOrder);
+     
+     invoker.startExceOder();         //开始执行命令
+  }
 }
-```
 
+```
