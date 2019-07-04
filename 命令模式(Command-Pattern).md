@@ -19,7 +19,7 @@
 ```
 问题3：
 命令模式是把命令的 “行为请求者”与“行为实现者”进行解耦， 为什么要解耦呢？
-
+解耦之后，用户可以不用知道 命令是如何执行的，什么时候执行的，也不必知道命令是怎么下达到执行者处的。
 
 ```
 
@@ -39,3 +39,42 @@
 3. 系统需要支持命令的撤消，命令对象可以所状态存储起来，等到客户端需要撤销命令所产生的效果时，可以调用undo()方法，把命令所产生的效果撤销掉。命令对象还可以提供redo()方法，以供客户端在需要时，再重新实施命令的效果。
 4. 如果一个系统要将系统中所有的数据更新到日志里，以便在系统崩溃时，可以根据日志里读回所有的数据更新命令，重新调用execute()方法一条一条执行这些命令，从而恢复系统在崩溃前所做的数据更新。
 5. 一个系统需要支持交易（transcation）.一个交易结构封装了一组数据更新命令。使用命令模式来实现交易结构可以使系统增加新的交易类型。
+
+
+
+## 代码实现===========
+
+1. Order接口
+Order.java
+```
+Public interface Order {
+   void excutue();
+}
+```
+
+2. Invoker类
+Invoker.java
+```
+Public Invoker {
+  private list<Order> orderQueue= new ArrayList<Order>();
+  
+  public void addOrder(Order order) {
+    orderQueue.add(order);
+  }
+  
+  public void startExceOder() {
+    for (Order order : orderQueue) {
+      order.excutue();
+    }
+  }
+}
+```
+
+3. Receiver
+Receiver.java
+```
+public Receiver {
+  
+}
+```
+
